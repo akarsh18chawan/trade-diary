@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Diary</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#121212;
+            color:white;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#1f1f1f;
+            padding:20px 60px;
+        }
+
+        .logo{
+            color:#00bfff;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+        }
+
+        nav ul li{
+            margin-left:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#00bfff;
+        }
+
+        .hero{
+            text-align:center;
+            padding:100px 20px;
+        }
+
+        .hero h1{
+            font-size:55px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:22px;
+            color:#cccccc;
+            margin-bottom:35px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:15px 30px;
+            margin:10px;
+            background:#00bfff;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#009acd;
+        }
+
+        .features{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+            padding:60px;
+        }
+
+        .card{
+            background:#1f1f1f;
+            padding:30px;
+            border-radius:12px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 15px #00bfff;
+        }
+
+        .card h2{
+            margin-bottom:15px;
+            color:#00bfff;
+        }
+
+        footer{
+            text-align:center;
+            padding:25px;
+            background:#1f1f1f;
+            margin-top:50px;
+            color:#bbbbbb;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        📈 Trade Diary
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <h1>Track Every Trade.<br>Improve Every Day.</h1>
+
+    <p>
+        A professional trading journal to analyze your trades,
+        improve discipline, and become consistently profitable.
+    </p>
+
+    <a href="/login" class="btn">Login</a>
+    <a href="/register" class="btn">Create Account</a>
+
+</section>
+
+<section class="features">
+
+    <div class="card">
+        <h2>📈 Trade Journal</h2>
+        <p>Record every trade with entry, exit, stop loss, target, and notes.</p>
+    </div>
+
+    <div class="card">
+        <h2>📊 Analytics</h2>
+        <p>Track your win rate, profit/loss, and equity curve.</p>
+    </div>
+
+    <div class="card">
+        <h2>🧠 Psychology</h2>
+        <p>Log emotions like fear, greed, FOMO, and confidence for every trade.</p>
+    </div>
+
+    <div class="card">
+        <h2>📷 Screenshots</h2>
+        <p>Upload chart screenshots to review and learn from every trade.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Trade Diary | Built with Python & Flask
+</footer>
+
+</body>
+</html>

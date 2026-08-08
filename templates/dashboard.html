@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Trade Diary</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    #172554,
+                    #0f172a 45%,
+                    #020617
+                );
+
+            color: white;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 240px;
+
+            height: 100vh;
+
+            background: rgba(15, 23, 42, 0.95);
+
+            border-right: 1px solid #1e293b;
+
+            padding: 25px 15px;
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: #38bdf8;
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .menu a {
+
+            display: block;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            padding: 14px 18px;
+
+            margin-bottom: 8px;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+
+        .menu a:hover {
+
+            background: #1e293b;
+
+            color: #38bdf8;
+        }
+
+
+        .menu .active {
+
+            background: #0284c7;
+
+            color: white;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+
+            margin-left: 240px;
+
+            padding: 35px;
+        }
+
+
+        /* =========================
+           TOP BAR
+        ========================= */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .topbar h1 {
+
+            font-size: 30px;
+        }
+
+
+        .topbar p {
+
+            color: #94a3b8;
+
+            margin-top: 7px;
+        }
+
+
+        .logout {
+
+            background: #ef4444;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 18px;
+
+            border-radius: 8px;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .card {
+
+            background: rgba(30, 41, 59, 0.85);
+
+            border: 1px solid #334155;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-4px);
+
+            border-color: #38bdf8;
+        }
+
+
+        .card-title {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .card-value {
+
+            font-size: 28px;
+
+            font-weight: bold;
+        }
+
+
+        .profit {
+
+            color: #22c55e;
+        }
+
+
+        .loss {
+
+            color: #ef4444;
+        }
+
+
+        /* =========================
+           CHART AREA
+        ========================= */
+
+        .chart-box {
+
+            background: rgba(30, 41, 59, 0.85);
+
+            border: 1px solid #334155;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            height: 350px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .chart-box h2 {
+
+            margin-bottom: 20px;
+        }
+
+
+        .chart-placeholder {
+
+            height: 250px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border: 1px dashed #475569;
+
+            border-radius: 10px;
+
+            color: #64748b;
+        }
+
+
+        /* =========================
+           RECENT TRADES
+        ========================= */
+
+        .trades-box {
+
+            background: rgba(30, 41, 59, 0.85);
+
+            border: 1px solid #334155;
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 20px;
+        }
+
+
+        th {
+
+            text-align: left;
+
+            color: #94a3b8;
+
+            padding: 14px;
+
+            border-bottom: 1px solid #334155;
+        }
+
+
+        td {
+
+            padding: 14px;
+
+            border-bottom: 1px solid #1e293b;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .cards {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                position: relative;
+
+                width: 100%;
+
+                height: auto;
+            }
+
+
+            .main {
+
+                margin-left: 0;
+
+                padding: 20px;
+            }
+
+
+            .cards {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        📈 Trade Diary
+
+    </div>
+
+
+    <div class="menu">
+
+        <a href="/dashboard"
+           class="active">
+
+            🏠 Dashboard
+
+        </a>
+
+
+        <a href="#">
+
+            ➕ Add Trade
+
+        </a>
+
+
+        <a href="#">
+
+            📒 Trade Journal
+
+        </a>
+
+
+        <a href="#">
+
+            📊 Analytics
+
+        </a>
+
+
+        <a href="#">
+
+            📅 Calendar
+
+        </a>
+
+
+        <a href="#">
+
+            🧠 Psychology
+
+        </a>
+
+
+        <a href="#">
+
+            ⚙ Settings
+
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="main">
+
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>
+                Welcome, {{ current_user.username }} 👋
+            </h1>
+
+            <p>
+                Here's your trading performance overview.
+            </p>
+
+        </div>
+
+
+        <a href="/logout"
+           class="logout">
+
+            Logout
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================
+         KPI CARDS
+    ========================= -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Total P&L
+            </div>
+
+            <div class="card-value profit">
+                ₹0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Total Trades
+            </div>
+
+            <div class="card-value">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Win Rate
+            </div>
+
+            <div class="card-value">
+                0%
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                Average R:R
+            </div>
+
+            <div class="card-value">
+                0:0
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         EQUITY CURVE
+    ========================= -->
+
+    <div class="chart-box">
+
+        <h2>
+            📈 Equity Curve
+        </h2>
+
+
+        <div class="chart-placeholder">
+
+            Your equity curve will appear here.
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         RECENT TRADES
+    ========================= -->
+
+    <div class="trades-box">
+
+        <h2>
+            Recent Trades
+        </h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Symbol</th>
+
+                    <th>Type</th>
+
+                    <th>Entry</th>
+
+                    <th>Exit</th>
+
+                    <th>P&L</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td colspan="6"
+                        style="text-align:center;color:#64748b">
+
+                        No trades recorded yet.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
