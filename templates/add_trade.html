@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Trade | Trade Diary</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    #172554,
+                    #0f172a 45%,
+                    #020617
+                );
+
+            color: white;
+
+            min-height: 100vh;
+
+            padding: 40px;
+        }
+
+        .container {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            background: #1e293b;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            border: 1px solid #334155;
+        }
+
+        h1 {
+
+            margin-bottom: 10px;
+
+            color: #38bdf8;
+        }
+
+        .subtitle {
+
+            color: #94a3b8;
+
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+        label {
+
+            margin-bottom: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            border: 1px solid #475569;
+
+            background: #0f172a;
+
+            color: white;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            border-color: #38bdf8;
+        }
+
+        textarea {
+
+            resize: vertical;
+
+            min-height: 100px;
+        }
+
+        .full {
+
+            grid-column: 1 / -1;
+        }
+
+        .buttons {
+
+            margin-top: 30px;
+
+            display: flex;
+
+            gap: 15px;
+        }
+
+        button {
+
+            border: none;
+
+            padding: 13px 25px;
+
+            border-radius: 8px;
+
+            background: #0284c7;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+
+            background: #0369a1;
+        }
+
+        .back {
+
+            text-decoration: none;
+
+            padding: 13px 25px;
+
+            border-radius: 8px;
+
+            background: #334155;
+
+            color: white;
+        }
+
+        @media(max-width:700px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .full {
+
+                grid-column: auto;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <h1>➕ Add New Trade</h1>
+
+    <p class="subtitle">
+        Record your trade and build your trading journal.
+    </p>
+
+
+    <form method="POST">
+
+        <div class="form-grid">
+
+
+            <div class="form-group">
+
+                <label>Trade Date</label>
+
+                <input
+                    type="date"
+                    name="trade_date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Symbol</label>
+
+                <input
+                    type="text"
+                    name="symbol"
+                    placeholder="NIFTY"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Option Type</label>
+
+                <select name="option_type">
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option value="CE">
+                        CE
+                    </option>
+
+                    <option value="PE">
+                        PE
+                    </option>
+
+                    <option value="EQUITY">
+                        Equity
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Trade Type</label>
+
+                <select
+                    name="trade_type"
+                    required
+                >
+
+                    <option value="BUY">
+                        BUY
+                    </option>
+
+                    <option value="SELL">
+                        SELL
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Entry Price</label>
+
+                <input
+                    type="number"
+                    name="entry_price"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Exit Price</label>
+
+                <input
+                    type="number"
+                    name="exit_price"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Stop Loss</label>
+
+                <input
+                    type="number"
+                    name="stop_loss"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Target</label>
+
+                <input
+                    type="number"
+                    name="target"
+                    step="0.01"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Quantity</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Strategy</label>
+
+                <select name="strategy">
+
+                    <option value="">
+                        Select Strategy
+                    </option>
+
+                    <option value="Breakout">
+                        Breakout
+                    </option>
+
+                    <option value="Pullback">
+                        Pullback
+                    </option>
+
+                    <option value="Support Resistance">
+                        Support / Resistance
+                    </option>
+
+                    <option value="Trend Following">
+                        Trend Following
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Emotion</label>
+
+                <select name="emotion">
+
+                    <option value="">
+                        Select Emotion
+                    </option>
+
+                    <option value="Confident">
+                        Confident
+                    </option>
+
+                    <option value="Fear">
+                        Fear
+                    </option>
+
+                    <option value="Greed">
+                        Greed
+                    </option>
+
+                    <option value="FOMO">
+                        FOMO
+                    </option>
+
+                    <option value="Revenge">
+                        Revenge
+                    </option>
+
+                    <option value="Calm">
+                        Calm
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>Trade Notes</label>
+
+                <textarea
+                    name="notes"
+                    placeholder="Why did you take this trade?"
+                ></textarea>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button type="submit">
+                Save Trade
+            </button>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="back"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</body>
+
+</html>

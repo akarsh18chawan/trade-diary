@@ -9,7 +9,7 @@ from flask_login import (
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from database import db
-from models import User
+from models import User, Trade
 
 
 app = Flask(__name__)
@@ -20,8 +20,13 @@ app = Flask(__name__)
 # ==========================================
 
 app.config["SECRET_KEY"] = "change-this-secret-key"
+import os
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///trade_diary.db"
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "sqlite:///" + os.path.join(BASE_DIR, "trade_diary.db")
+)
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -130,25 +135,24 @@ def register():
 # LOGIN
 # ==========================================
 
+# ==========================================
+# LOGIN
+# ==========================================
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
     if current_user.is_authenticated:
-
         return redirect(url_for("dashboard"))
-
 
     if request.method == "POST":
 
         email = request.form.get("email")
-
         password = request.form.get("password")
-
 
         user = User.query.filter_by(
             email=email
         ).first()
-
 
         if user and check_password_hash(
             user.password,
@@ -161,9 +165,7 @@ def login():
                 url_for("dashboard")
             )
 
-
         flash("Invalid email or password.")
-
 
     return render_template("login.html")
 
@@ -182,6 +184,107 @@ def dashboard():
 
 
 # ==========================================
+# ADD TRADE
+# ==========================================
+
+@app.route("/add-trade", methods=["GET", "POST"])
+@login_required
+def add_trade():
+
+    if request.method == "POST":
+
+        trade_date = request.form.get("trade_date")
+        symbol = request.form.get("symbol")
+        option_type = request.form.get("option_type")
+        trade_type = request.form.get("trade_type")
+
+        entry_price = float(
+            request.form.get("entry_price")
+        )
+
+        exit_price = float(
+            request.form.get("exit_price")
+        )
+
+        stop_loss = request.form.get("stop_loss")
+        target = request.form.get("target")
+
+        quantity = int(
+            request.form.get("quantity")
+        )
+
+        strategy = request.form.get("strategy")
+        emotion = request.form.get("emotion")
+        notes = request.form.get("notes")
+
+
+        # Calculate P&L
+
+        if trade_type == "BUY":
+
+            pnl = (
+                exit_price - entry_price
+            ) * quantity
+
+        else:
+
+            pnl = (
+                entry_price - exit_price
+            ) * quantity
+
+
+        trade = Trade(
+
+            user_id=current_user.id,
+
+            trade_date=trade_date,
+
+            symbol=symbol,
+
+            option_type=option_type,
+
+            trade_type=trade_type,
+
+            entry_price=entry_price,
+
+            exit_price=exit_price,
+
+            stop_loss=float(stop_loss)
+            if stop_loss else None,
+
+            target=float(target)
+            if target else None,
+
+            quantity=quantity,
+
+            strategy=strategy,
+
+            emotion=emotion,
+
+            notes=notes,
+
+            pnl=pnl
+        )
+
+
+        db.session.add(trade)
+
+        db.session.commit()
+
+
+        flash("Trade saved successfully!")
+
+        return redirect(
+            url_for("dashboard")
+        )
+
+
+    return render_template(
+        "add_trade.html"
+    )
+
+
+# ==========================================
 # LOGOUT
 # ==========================================
 
@@ -191,9 +294,11 @@ def logout():
 
     logout_user()
 
-    flash("You have been logged out.")
+    flash("You have been logged out!")
 
-    return redirect(url_for("home"))
+    return redirect(
+        url_for("home")
+    )
 
 
 # ==========================================
